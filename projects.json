@@ -1,0 +1,90 @@
+[
+ {
+  "f": "spiderman",
+  "t": "Spider-Man Cinematic Edit",
+  "y": "Cinematic",
+  "d": "Fast cuts, speed ramps and a bold colour grade",
+  "w": 0,
+  "m": "0:15"
+ },
+ {
+  "f": "comeback-villain",
+  "t": "Comeback as a Villain",
+  "y": "Cinematic",
+  "d": "Motivational story edit with dramatic grade and captions",
+  "w": 1,
+  "m": "0:33"
+ },
+ {
+  "f": "independence-day",
+  "t": "14 August Tribute",
+  "y": "Cinematic",
+  "d": "Independence Day story edit with VFX flags in Gilgit",
+  "w": 1,
+  "m": "0:22"
+ },
+ {
+  "f": "flip-reel",
+  "t": "Flip Session",
+  "y": "Reels",
+  "d": "Parkour reel with beat-synced cuts and bold text",
+  "w": 0,
+  "m": "0:33"
+ },
+ {
+  "f": "poetry-love-edit",
+  "t": "Urdu Poetry Love Edit",
+  "y": "Reels",
+  "d": "Emotional black & white edit with Urdu poetry captions",
+  "w": 0,
+  "m": "0:51"
+ },
+ {
+  "f": "cycle-ride",
+  "t": "Gilgit Cycle Ride",
+  "y": "Reels",
+  "d": "Bike reveal and ride with smooth transitions",
+  "w": 0,
+  "m": "0:25"
+ },
+ {
+  "f": "sunset-reel",
+  "t": "Golden Hour Reel",
+  "y": "Reels",
+  "d": "90s song mood edit with a warm sunset grade",
+  "w": 1,
+  "m": "0:15"
+ },
+ {
+  "f": "ai-portfolio-promo",
+  "t": "Agentic AI Portfolio Promo",
+  "y": "Motion Graphics",
+  "d": "Animated UI walkthrough with smooth motion graphics",
+  "w": 1,
+  "m": "0:48"
+ },
+ {
+  "f": "editor-portfolio-promo",
+  "t": "Video Editor Portfolio Promo",
+  "y": "Motion Graphics",
+  "d": "Kinetic titles, skill cards and clean transitions",
+  "w": 1,
+  "m": "0:29"
+ },
+ {
+  "f": "studio-intro",
+  "t": "Mudassir Studio Intro",
+  "y": "Promos",
+  "d": "Talking-head intro with a branded logo reveal",
+  "w": 0,
+  "m": "0:31"
+ },
+ {
+  "f": "prompt-course-promo",
+  "t": "Prompt Engineering Course Ad",
+  "y": "Promos",
+  "d": "Course promo with captions and AI-themed scenes",
+  "w": 0,
+  "m": "0:54"
+ }
+]
