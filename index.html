@@ -365,6 +365,31 @@ nav .btn{min-height:44px;padding:0 20px}
 <div class="ctaw"><div class="cta rv"><div><small>Available for new projects</small><h2>Let's create something amazing together</h2><div class="row"><a class="btn w" href="https://wa.me/923151004567" target="_blank" rel="noopener" data-i2="wa">Chat on WhatsApp</a><a class="btn l" href="#contact">All contact options</a></div></div><div class="pic"><img src="img/head.jpg" alt="Portrait of Mudassir Khan"></div></div></div>
 
 <style>
+.pr{background:var(--bg2)}
+.prg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.pc{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:transform .3s var(--e),box-shadow .3s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(60,25,5,.14),0 0 0 1px var(--or)}
+.pc.hot{box-shadow:0 0 0 2px var(--or)}
+.pc small{color:var(--or);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.pc h3{font-size:30px;margin:0}
+.pc .pp{font:700 44px/1 Inter,sans-serif;color:var(--ink)}.pc .pp span{font-size:15px;font-weight:500;color:var(--mut)}
+.pc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--mut);font-size:15px}
+.pc li::before{content:"✓";color:var(--or);font-weight:700;margin-right:8px}
+.pc .btn{margin-top:auto;justify-content:center}
+.prn{color:var(--mut);font-size:14px;margin-top:18px}
+</style>
+<section class="band pr" id="pricing"><div class="wrap">
+<span class="kick rv">Pricing</span><h2 class="rv" style="--d:.08s">Clear prices, <em>no surprises</em></h2>
+<p class="lead rv" style="--d:.15s">Fixed prices for my most popular services. Bigger or custom projects get a quote on WhatsApp.</p>
+<div class="prg">
+<div class="pc rv"><small>Reels, Shorts, TikTok</small><h3>Short video edit</h3><div class="pp">$24 <span>/ video</span></div><ul><li>Up to 60 seconds, 9:16</li><li>Hook-first cutting and pacing</li><li>Captions, music and sound effects</li><li>Colour correction</li><li>1 revision · 2-day delivery</li></ul><a class="btn g" href="#contact">Order this</a></div>
+<div class="pc hot rv" style="--d:.08s"><small>Most popular</small><h3>YouTube video edit</h3><div class="pp">$120 <span>/ video</span></div><ul><li>Up to 10 minutes, 16:9</li><li>Clean cuts, B-roll and titles</li><li>Colour grading and audio clean-up</li><li>Subtitles and motion graphics</li><li>2 revisions · 4-day delivery</li></ul><a class="btn o" href="#contact">Order this</a></div>
+<div class="pc rv" style="--d:.16s"><small>Agentic AI</small><h3>AI agent / chatbot</h3><div class="pp">$235 <span>/ agent</span></div><ul><li>One agent for one business task</li><li>Website or WhatsApp chatbot, or a workflow agent</li><li>Answers from your own information</li><li>Setup, testing and a handover video</li><li>7 days of fixes · 1-week delivery</li></ul><a class="btn g" href="#contact">Order this</a></div>
+</div>
+<p class="prn rv">AI usage and hosting costs for agents are paid by you, usually a small monthly amount. I tell you the estimate before we start.</p>
+</div></section>
+
+<style>
 .ct{text-align:center}
 .ct h2{max-width:820px;margin:0 auto}
 .ccg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;max-width:820px;margin:40px auto 24px;text-align:left}
