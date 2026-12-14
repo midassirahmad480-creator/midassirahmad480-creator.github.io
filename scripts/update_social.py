@@ -120,7 +120,7 @@ def github_new(t):
 def main():
     t = open(INDEX, encoding="utf-8").read()
     changed = False
-    for name, fn, frame in (("YouTube", youtube_ids, yt_frame), ("TikTok", tiktok_ids, tt_frame)):
+    for name, fn, frame in (("YouTube", youtube_ids, yt_frame),)  # TikTok + Instagram use live profile embeds:
         try:
             ids = fn()
             print(name, ids)
