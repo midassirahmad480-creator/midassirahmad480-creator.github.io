@@ -42,8 +42,15 @@ jobs:
           git add -A
           git diff --cached --quiet || (git commit -m "Auto-update portfolio [skip ci]" && git pull --rebase && git push)
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: .
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - name: Retry deploy
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
