@@ -309,6 +309,16 @@ nav .btn{min-height:44px;padding:0 20px}
 .soc .sr>*{scroll-snap-align:start}
 .soc iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:#000}
 .soc iframe.sr1{max-width:780px}
+.ytf{display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:18px;background:#000 center/cover no-repeat;cursor:pointer;position:relative}
+.ytf span{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:rgba(230,33,23,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s}
+.ytf:hover span{transform:scale(1.1)}.ytf svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.hf{max-width:820px;margin:36px auto 0;text-align:left;padding:clamp(20px,3vw,32px);border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line);display:grid;gap:14px}
+.hf h3{font-size:30px;margin:0}
+.hfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.hf label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.hf input,.hf select,.hf textarea{font:15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+.hf input:focus,.hf select:focus,.hf textarea:focus{outline:none;border-color:var(--or)}
+.hf .btn{justify-self:start}.hf small{color:var(--mut)}
 .igp{display:block;width:100%;height:680px;border:0;border-radius:18px;background:#fff}
 .ig{aspect-ratio:auto;height:620px;background:#fff}
 .soc .sh{display:flex;align-items:center;gap:12px;margin:44px 0 16px;flex-wrap:wrap}
@@ -319,7 +329,7 @@ nav .btn{min-height:44px;padding:0 20px}
 <span class="kick rv">Social media</span><h2 class="rv" style="--d:.08s">Latest on <em>TikTok, Instagram, YouTube &amp; Facebook</em></h2>
 <p class="lead rv" style="--d:.15s;margin-bottom:0">A few of my latest uploads. Play them here or open my profiles.</p>
 <div class="sh rv"><span class="lgo" style="background:#111"><img src="icons/tiktok.svg" alt="" width="22" height="22"></span><h3>TikTok</h3><a class="btn g" href="https://www.tiktok.com/@123mudassir2" target="_blank" rel="noopener">@123mudassir2 →</a></div>
-<div class="sr1"><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@123mudassir2" data-unique-id="123mudassir2" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0"><section><a target="_blank" href="https://www.tiktok.com/@123mudassir2">@123mudassir2 on TikTok</a></section></blockquote><script async src="https://www.tiktok.com/embed.js"></script></div>
+<div class="sr1"><blockquote class="tiktok-embed" cite="https://www.tiktok.com/@123mudassir2" data-unique-id="123mudassir2" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0"><section><a target="_blank" href="https://www.tiktok.com/@123mudassir2">@123mudassir2 on TikTok</a></section></blockquote></div>
 <div class="sh rv"><span class="lgo" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)"><img src="icons/instagram.svg" alt="" width="22" height="22"></span><h3>Instagram</h3><a class="btn g" href="https://www.instagram.com/mk118133/" target="_blank" rel="noopener">@mk118133 →</a></div>
 <div class="sr1"><iframe class="igp" src="https://www.instagram.com/mk118133/embed/" title="Latest Instagram posts by Mudassir Khan" loading="lazy" scrolling="no" allowtransparency="true"></iframe></div>
 <div class="sh rv"><span class="lgo" style="background:#e62117"><img src="icons/youtube.svg" alt="" width="22" height="22"></span><h3>YouTube</h3><a class="btn g" href="https://www.youtube.com/@MudassirAhmad2" target="_blank" rel="noopener">@MudassirAhmad2 →</a></div>
@@ -333,7 +343,7 @@ nav .btn{min-height:44px;padding:0 20px}
 <div><span class="kick rv">About me</span><h2 class="rv" style="--d:.08s">From day one to paying clients, <em>one edit at a time.</em></h2>
 <p class="t rv" style="--d:.15s">I'm Mudassir Khan, a creative video editor from Gilgit with 2+ years of experience and 500+ completed projects. I shape raw footage into polished, engaging videos through smooth pacing, colour grading, clean audio, subtitles and motion graphics. Alongside editing, I build websites, chatbots and AI agents, and I'm growing as an Agentic AI developer who automates content and business workflows.</p>
 <div class="stats rv" style="--d:.2s"><div class="st"><strong data-n="2" data-s="+">2+</strong><span>Years of experience</span></div><div class="st"><strong data-n="500" data-s="+">500+</strong><span>Completed edits</span></div><div class="st"><strong data-n="10">10</strong><span>Agents &amp; agent types</span></div><div class="st"><strong data-n="8">8</strong><span>AI, ML &amp; web projects</span></div></div>
-<a class="btn o rv" href="#contact">Work with me</a></div>
+<a class="btn o rv" href="#contact">Work with me</a> <a class="btn g rv" href="cv.html" target="_blank" rel="noopener">Download CV</a></div>
 </div>
 <div class="tl2">
 <div class="ec rv"><small>Experience · 2+ years</small><h3>Video Editor</h3><ul><li>Edited and arranged footage into engaging videos</li><li>Shaped clips into clear, well-paced stories</li><li>Added transitions, titles, subtitles and motion graphics</li><li>Adjusted colour, lighting and audio for a polished result</li><li>Exported in the right formats and resolutions</li></ul></div>
@@ -371,7 +381,19 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--mut);font-size:1
 </style>
 <section class="band ct" id="contact"><div class="wrap">
 <span class="kick rv">Contact</span><h2 class="rv" style="--d:.08s">Let's make your next video, or your next agent, <em>unforgettable</em></h2>
-<p class="lead rv" style="margin-inline:auto;--d:.15s">Send your footage, idea or workflow. Call or WhatsApp me directly.</p>
+<p class="lead rv" style="margin-inline:auto;--d:.15s">Fill in the form below, or call or WhatsApp me directly.</p>
+<form class="hf rv" id="hf" style="--d:.2s">
+<h3>Start a project</h3>
+<div class="hfg">
+<label>Your name<input name="n" required autocomplete="name" placeholder="Your name"></label>
+<label>What do you need<select name="s"><option>Video editing (Reel / Short)</option><option>Video editing (YouTube video)</option><option>Colour grading</option><option>AI agent / automation</option><option>Chatbot</option><option>Website</option><option>Something else</option></select></label>
+<label>Budget (optional)<input name="b" placeholder="e.g. PKR 5,000 or $50"></label>
+<label>Deadline (optional)<input name="d" placeholder="e.g. 3 days"></label>
+</div>
+<label>Project details<textarea name="m" rows="4" required placeholder="Tell me about your footage, idea or workflow"></textarea></label>
+<button class="btn o" type="submit">Send on WhatsApp →</button>
+<small>Opens WhatsApp with your message ready to send.</small>
+</form>
 <div class="ccg">
 <a class="cc rv" href="tel:+923151004567"><div class="ic" style="background:var(--or)" data-i="phone"></div><div><small>Phone · tap to call</small><span>0315 1004567</span></div></a>
 <a class="cc wa rv" style="--d:.08s" href="https://wa.me/923151004567" target="_blank" rel="noopener" aria-label="Chat with Mudassir Khan on WhatsApp"><div class="ic" data-i2="wa"></div><div><small>WhatsApp · tap to chat</small><span>0315 1004567</span></div></a>
@@ -470,7 +492,7 @@ let lang='en',playing=false,raf=0;
 const say=$('say'),sayI=$('sayI'),sayT=$('sayT'),sayS=$('sayS'),vis=document.querySelector('.vis'),kc=$('kc'),ch=$('char');
 sayI.innerHTML=I('hand');
 const blobURL=d=>{const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:'video/mp4'}))};
-const V={};for(const k of ['en','ur']){const v=document.createElement('video');v.src=VB[k];v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');V[k]=v}
+const V={};for(const k of ['en','ur']){const v=document.createElement('video');v.src=VB[k];v.playsInline=true;v.preload='none';v.setAttribute('playsinline','');V[k]=v}
 // WebGL keyer
 let gl=null,uk=null;
 try{gl=kc.getContext('webgl',{alpha:true,premultipliedAlpha:true});
@@ -491,6 +513,7 @@ function draw(){const v=V[lang];if(!gl||v.readyState<2)return false;
  gl.uniform2f(uk,KEY[lang][0],KEY[lang][1]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(playing)vis.classList.add('kon');return true}
 function showFirst(){const v=V[lang];const go=()=>{try{v.currentTime=0}catch(e){}};if(v.readyState>=2){go();v.addEventListener('seeked',draw,{once:true});draw()}else v.addEventListener('loadeddata',()=>{draw()},{once:true})}
 for(const k in V){V[k].addEventListener('ended',()=>stop())}
+addEventListener('load',()=>setTimeout(()=>{V.en.preload='auto';V.en.load()},3000));
 function kloop(){draw();if(playing)raf=requestAnimationFrame(kloop)}
 function stop(){playing=false;cancelAnimationFrame(raf);for(const k in V){try{V[k].pause()}catch(e){}}sayI.innerHTML=I('hand');sayT.textContent='Say hi 👋';vis.classList.remove('kon');for(const k in V){try{V[k].currentTime=0}catch(e){}}}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{stop();lang=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));sayS.textContent=SUBL[lang]}));
@@ -537,6 +560,14 @@ function frame(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;dot.style.transform=`translate(
  parts=parts.filter(p=>(p.l-=.035)>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;const R=p.r*p.l*2,g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,R);g.addColorStop(0,`rgba(${p.c},${.55*p.l})`);g.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,R,0,7);cx.fill()}
  waves=waves.filter(w=>(w.l-=.02)>0);for(const w of waves){w.r+=4;cx.lineWidth=2;cx.strokeStyle=`rgba(236,91,31,${w.l})`;cx.beginPath();cx.arc(w.x,w.y,w.r,0,7);cx.stroke();cx.strokeStyle=`rgba(255,170,60,${w.l*.7})`;cx.beginPath();cx.arc(w.x,w.y,w.r*.6,0,7);cx.stroke()}
  requestAnimationFrame(frame)}requestAnimationFrame(frame)})();
+</script>
+<script>
+(()=>{
+const lazy=(el,fn)=>{if(!el)return;if(!('IntersectionObserver' in window)){fn();return}const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:'700px'});o.observe(el)};
+lazy(document.querySelector('.tiktok-embed'),()=>{const s=document.createElement('script');s.src='https://www.tiktok.com/embed.js';s.async=true;document.body.appendChild(s)});
+document.querySelectorAll('iframe[src*="youtube-nocookie.com/embed/"]').forEach(f=>{const id=f.getAttribute('src').split('/embed/')[1].split('?')[0];const b=document.createElement('button');b.type='button';b.className='ytf';b.setAttribute('aria-label','Play '+f.title);b.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';b.innerHTML='<span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';b.addEventListener('click',()=>{f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';b.replaceWith(f)});f.removeAttribute('src');f.replaceWith(b)});
+const hf=document.getElementById('hf');if(hf)hf.addEventListener('submit',e=>{e.preventDefault();const L=['Hi Mudassir, I found you on your website.','Name: '+hf.n.value,'Service: '+hf.s.value];if(hf.b.value)L.push('Budget: '+hf.b.value);if(hf.d.value)L.push('Deadline: '+hf.d.value);L.push('Details: '+hf.m.value);window.open('https://wa.me/923151004567?text='+encodeURIComponent(L.join('\n')),'_blank','noopener')});
+})();
 </script>
 </body>
 </html>
