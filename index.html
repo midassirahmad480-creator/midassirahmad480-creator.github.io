@@ -545,7 +545,7 @@ function draw(){const v=V[lang];if(!gl||v.readyState<2)return false;
  gl.uniform2f(uk,KEY[lang][0],KEY[lang][1]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(playing)vis.classList.add('kon');return true}
 function showFirst(){const v=V[lang];const go=()=>{try{v.currentTime=0}catch(e){}};if(v.readyState>=2){go();v.addEventListener('seeked',draw,{once:true});draw()}else v.addEventListener('loadeddata',()=>{draw()},{once:true})}
 for(const k in V){V[k].addEventListener('ended',()=>stop())}
-const ready={};const grab=k=>ready[k]||(ready[k]=fetch(VB[k]).then(r=>r.blob()).then(b=>{const v=V[k];v.src=URL.createObjectURL(b);v.preload='auto';v.load();return new Promise(res=>{v.addEventListener('canplaythrough',res,{once:true});setTimeout(res,8000)})}).catch(()=>{}));
+const ready={};const grab=k=>ready[k]||(ready[k]=fetch(VB[k]).then(r=>r.blob()).then(b=>{const v=V[k];v.src=URL.createObjectURL(b);v.preload='auto';v.load();return new Promise(res=>{v.addEventListener('canplaythrough',res,{once:true});setTimeout(res,8000)}).then(()=>{if(playing)return;v.muted=true;return v.play().then(()=>new Promise(r=>setTimeout(r,400))).then(()=>{if(!playing){if(lang===k)draw();v.pause();v.currentTime=0}}).catch(()=>{})})}).catch(()=>{}));
 addEventListener('load',()=>setTimeout(()=>{grab('en').then(()=>grab('ur'))},2500));
 function kloop(){draw();if(playing)raf=requestAnimationFrame(kloop)}
 function stop(){playing=false;cancelAnimationFrame(raf);for(const k in V){try{V[k].pause()}catch(e){}}sayI.innerHTML=I('hand');sayT.textContent='Say hi 👋';vis.classList.remove('kon');for(const k in V){try{V[k].currentTime=0}catch(e){}}}
