@@ -488,5 +488,31 @@ say.addEventListener('click',async()=>{if(playing){stop();return}const v=V[lang]
 $('cp').addEventListener('click',async()=>{const t=$('toast');try{await navigator.clipboard.writeText('midassirahmad480@gmail.com');t.textContent='Email copied'}catch(e){t.textContent='midassirahmad480@gmail.com'}});
 }
 </script>
+<style>
+#mtrail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
+.mcd,.mcr{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%}
+.mcd{width:9px;height:9px;margin:-4.5px;background:#fff;mix-blend-mode:difference}
+.mcr{width:42px;height:42px;margin:-21px;border:2px solid rgba(236,91,31,.9);transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.mcr.big{width:80px;height:80px;margin:-40px;background:rgba(236,91,31,.12);border-color:#ff9f43}
+body.mfine,body.mfine a,body.mfine button{cursor:none}
+body:not(.mfine) .mcd,body:not(.mfine) .mcr,body:not(.mfine) #mtrail{display:none}
+</style>
+<canvas id="mtrail" aria-hidden="true"></canvas><div class="mcr" id="mring"></div><div class="mcd" id="mdot"></div>
+<script>
+(()=>{const fine=matchMedia('(pointer:fine)').matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!fine)return;document.body.classList.add('mfine');
+const dot=document.getElementById('mdot'),ring=document.getElementById('mring'),cv=document.getElementById('mtrail'),cx=cv.getContext('2d');
+let W,H,mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,parts=[],waves=[],hue=0;
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}rs();addEventListener('resize',rs);
+addEventListener('mousemove',e=>{const dx=e.clientX-mx,dy=e.clientY-my;mx=e.clientX;my=e.clientY;
+ if(!reduce){const c=Math.min(4,1+(Math.hypot(dx,dy)/12|0));for(let i=0;i<c;i++)parts.push({x:mx-dx*i/c,y:my-dy*i/c,r:6+Math.random()*5,l:1,c:(hue++%2)?'236,91,31':'255,170,60',vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6})}
+ ring.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,.reel,.pj,.cc')))});
+addEventListener('mousedown',()=>{if(!reduce)waves.push({x:mx,y:my,r:6,l:1})});
+document.addEventListener('mouseleave',()=>{dot.style.opacity=ring.style.opacity=0});document.addEventListener('mouseenter',()=>{dot.style.opacity=ring.style.opacity=1});
+function frame(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;dot.style.transform=`translate(${mx}px,${my}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;
+ cx.clearRect(0,0,W,H);
+ parts=parts.filter(p=>(p.l-=.035)>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;const R=p.r*p.l*2,g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,R);g.addColorStop(0,`rgba(${p.c},${.55*p.l})`);g.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,R,0,7);cx.fill()}
+ waves=waves.filter(w=>(w.l-=.02)>0);for(const w of waves){w.r+=4;cx.lineWidth=2;cx.strokeStyle=`rgba(236,91,31,${w.l})`;cx.beginPath();cx.arc(w.x,w.y,w.r,0,7);cx.stroke();cx.strokeStyle=`rgba(255,170,60,${w.l*.7})`;cx.beginPath();cx.arc(w.x,w.y,w.r*.6,0,7);cx.stroke()}
+ requestAnimationFrame(frame)}requestAnimationFrame(frame)})();
+</script>
 </body>
 </html>
