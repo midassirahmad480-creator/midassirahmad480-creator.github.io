@@ -524,7 +524,8 @@ let lang='en',playing=false,raf=0;
 const say=$('say'),sayI=$('sayI'),sayT=$('sayT'),sayS=$('sayS'),vis=document.querySelector('.vis'),kc=$('kc'),ch=$('char');
 sayI.innerHTML=I('hand');
 const blobURL=d=>{const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:'video/mp4'}))};
-const V={};for(const k of ['en','ur']){const v=document.createElement('video');v.src=VB[k];v.playsInline=true;v.preload='none';v.setAttribute('playsinline','');V[k]=v}
+const V={},VR={};for(const k of ['en','ur']){const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';document.body.appendChild(v);V[k]=v;
+ VR[k]=fetch(VB[k]).then(r=>r.blob()).then(b=>new Promise(res=>{v.src=URL.createObjectURL(b);v.load();if(v.readyState>=3)res();else v.addEventListener('canplaythrough',res,{once:true});setTimeout(res,8000)})).catch(()=>{v.src=VB[k]})}
 // WebGL keyer
 let gl=null,uk=null;
 try{gl=kc.getContext('webgl',{alpha:true,premultipliedAlpha:true});
@@ -545,13 +546,11 @@ function draw(){const v=V[lang];if(!gl||v.readyState<2)return false;
  gl.uniform2f(uk,KEY[lang][0],KEY[lang][1]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(playing)vis.classList.add('kon');return true}
 function showFirst(){const v=V[lang];const go=()=>{try{v.currentTime=0}catch(e){}};if(v.readyState>=2){go();v.addEventListener('seeked',draw,{once:true});draw()}else v.addEventListener('loadeddata',()=>{draw()},{once:true})}
 for(const k in V){V[k].addEventListener('ended',()=>stop())}
-const ready={};const grab=k=>ready[k]||(ready[k]=fetch(VB[k]).then(r=>r.blob()).then(b=>{const v=V[k];v.src=URL.createObjectURL(b);v.preload='auto';v.load();return new Promise(res=>{v.addEventListener('canplaythrough',res,{once:true});setTimeout(res,8000)}).then(()=>{if(playing)return;v.muted=true;return v.play().then(()=>new Promise(r=>setTimeout(r,400))).then(()=>{if(!playing){if(lang===k)draw();v.pause();v.currentTime=0}}).catch(()=>{})})}).catch(()=>{}));
-addEventListener('load',()=>setTimeout(()=>{grab('en').then(()=>grab('ur'))},2500));
 function kloop(){draw();if(playing)raf=requestAnimationFrame(kloop)}
 function stop(){playing=false;cancelAnimationFrame(raf);for(const k in V){try{V[k].pause()}catch(e){}}sayI.innerHTML=I('hand');sayT.textContent='Say hi 👋';vis.classList.remove('kon');for(const k in V){try{V[k].currentTime=0}catch(e){}}}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{stop();lang=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));sayS.textContent=SUBL[lang]}));
-say.addEventListener('click',async()=>{if(playing){stop();return}const v=V[lang];playing=true;sayI.innerHTML=I('stop');sayT.textContent='Loading…';await grab(lang);if(!playing)return;sayT.textContent='Stop intro';
- try{v.currentTime=0;v.muted=false;await v.play();if(gl)kloop()}catch(e){stop()}});
+say.addEventListener('click',async()=>{if(playing){stop();return}const v=V[lang];playing=true;sayI.innerHTML=I('stop');sayT.textContent='Loading…';
+ try{await VR[lang];if(!playing)return;v.currentTime=0;v.muted=false;await v.play();sayT.textContent='Stop intro';if(gl){if(v.requestVideoFrameCallback){const f=()=>{if(!playing)return;draw();v.requestVideoFrameCallback(f)};draw();v.requestVideoFrameCallback(f)}else kloop()}}catch(e){stop()}});
 
 // project video player
 {const vm=$('vm'),v=$('vmv');let cur=0;
